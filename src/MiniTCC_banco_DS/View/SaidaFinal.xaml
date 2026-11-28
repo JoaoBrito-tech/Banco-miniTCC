@@ -4,8 +4,8 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         mc:Ignorable="d"
-        Title="Saída Final" Height="560" Width="980"
-        MinHeight="480" MinWidth="760"
+        Title="Saída Final - Relatório Completo" Height="800" Width="1200"
+        MinHeight="700" MinWidth="900"
         WindowStartupLocation="CenterScreen"
         Background="White">
 
@@ -13,16 +13,17 @@
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
             <RowDefinition Height="40"/>
         </Grid.RowDefinitions>
 
         <!-- Cabeçalho -->
         <StackPanel Grid.Row="0" Margin="30,22,30,12">
-            <TextBlock Text="SAÍDA FINAL" FontSize="32" FontWeight="Bold" Foreground="#212529"/>
-            <TextBlock Text="Resumo de tudo o que foi cadastrado no sistema" FontSize="13" Foreground="Gray" Margin="0,2,0,0"/>
+            <TextBlock Text="SAÍDA FINAL - RELATÓRIO COMPLETO" FontSize="32" FontWeight="Bold" Foreground="#212529"/>
+            <TextBlock Text="Resumo de tudo o que foi cadastrado no sistema de gerenciamento de resíduos" FontSize="13" Foreground="Gray" Margin="0,2,0,0"/>
         </StackPanel>
 
-        <!-- três colunas, uma para cada tipo de dado -->
+        <!-- PRIMEIRA LINHA: LIXEIRAS, RESÍDUOS E REGISTROS -->
         <Grid Grid.Row="1" Margin="30,0,30,12">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*"/>
@@ -33,18 +34,19 @@
             <!-- LIXEIRAS -->
             <Border Grid.Column="0" Margin="0,0,8,0" Background="#F8F9FA" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
                 <DockPanel Margin="14">
-                    <TextBlock DockPanel.Dock="Top" Text="LIXEIRAS" FontWeight="Bold" FontSize="16" Foreground="#212529"/>
+                    <TextBlock DockPanel.Dock="Top" Text="📍 LIXEIRAS" FontWeight="Bold" FontSize="16" Foreground="#0066CC"/>
                     <TextBlock x:Name="TxtTotalLixeiras" DockPanel.Dock="Top" Text="Total: 0" FontSize="12" Foreground="Gray" Margin="0,2,0,10"/>
                     <DataGrid x:Name="GridLixeiras"
                               AutoGenerateColumns="False" IsReadOnly="True"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                               RowHeight="26" FontSize="11" BorderThickness="0"
-                              Background="Transparent" CanUserAddRows="False">
+                              Background="Transparent" CanUserAddRows="False"
+                              AlternatingRowBackground="#F0F4F8">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="30"/>
-                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
-                            <DataGridTextColumn Header="Localização" Binding="{Binding Localizacao}" Width="*"/>
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="55"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="85"/>
+                            <DataGridTextColumn Header="Localização" Binding="{Binding Localizacao}" Width="80"/>
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="60"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
@@ -53,18 +55,19 @@
             <!-- RESÍDUOS -->
             <Border Grid.Column="1" Margin="8,0,8,0" Background="#F8F9FA" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
                 <DockPanel Margin="14">
-                    <TextBlock DockPanel.Dock="Top" Text="RESÍDUOS" FontWeight="Bold" FontSize="16" Foreground="#212529"/>
+                    <TextBlock DockPanel.Dock="Top" Text="♻️ RESÍDUOS" FontWeight="Bold" FontSize="16" Foreground="#228B22"/>
                     <TextBlock x:Name="TxtTotalResiduos" DockPanel.Dock="Top" Text="Total: 0" FontSize="12" Foreground="Gray" Margin="0,2,0,10"/>
                     <DataGrid x:Name="GridResiduos"
                               AutoGenerateColumns="False" IsReadOnly="True"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                               RowHeight="26" FontSize="11" BorderThickness="0"
-                              Background="Transparent" CanUserAddRows="False">
+                              Background="Transparent" CanUserAddRows="False"
+                              AlternatingRowBackground="#F0F8F0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="30"/>
-                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
-                            <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="55"/>
-                            <DataGridTextColumn Header="Confiança" Binding="{Binding ConfiancaIdentificacao}" Width="60"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="70"/>
+                            <DataGridTextColumn Header="Tipo" Binding="{Binding Tipo}" Width="50"/>
+                            <DataGridTextColumn Header="Confiança %" Binding="{Binding ConfiancaIdentificacao}" Width="60"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
@@ -73,17 +76,66 @@
             <!-- REGISTROS -->
             <Border Grid.Column="2" Margin="8,0,0,0" Background="#F8F9FA" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
                 <DockPanel Margin="14">
-                    <TextBlock DockPanel.Dock="Top" Text="REGISTROS" FontWeight="Bold" FontSize="16" Foreground="#212529"/>
+                    <TextBlock DockPanel.Dock="Top" Text="📋 REGISTROS" FontWeight="Bold" FontSize="16" Foreground="#FF8C00"/>
                     <TextBlock x:Name="TxtTotalRegistros" DockPanel.Dock="Top" Text="Total: 0" FontSize="12" Foreground="Gray" Margin="0,2,0,10"/>
                     <DataGrid x:Name="GridRegistros"
                               AutoGenerateColumns="False" IsReadOnly="True"
                               HeadersVisibility="Column" GridLinesVisibility="Horizontal"
                               RowHeight="26" FontSize="11" BorderThickness="0"
-                              Background="Transparent" CanUserAddRows="False">
+                              Background="Transparent" CanUserAddRows="False"
+                              AlternatingRowBackground="#FFF8F0">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="30"/>
-                            <DataGridTextColumn Header="Data/Hora" Binding="{Binding DataHora}" Width="*"/>
-                            <DataGridTextColumn Header="Resultado" Binding="{Binding Resultado}" Width="*"/>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                            <DataGridTextColumn Header="Data/Hora" Binding="{Binding DataHora, StringFormat=\{0:dd/MM HH:mm\}}" Width="90"/>
+                            <DataGridTextColumn Header="Resultado" Binding="{Binding Resultado}" Width="130"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- SEGUNDA LINHA: TIPOS DE RESÍDUO E COMPARTIMENTOS -->
+        <Grid Grid.Row="2" Margin="30,0,30,12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- TIPOS DE RESÍDUO -->
+            <Border Grid.Column="0" Margin="0,0,8,0" Background="#F8F9FA" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
+                <DockPanel Margin="14">
+                    <TextBlock DockPanel.Dock="Top" Text="🏷️ TIPOS DE RESÍDUO" FontWeight="Bold" FontSize="16" Foreground="#8B008B"/>
+                    <TextBlock x:Name="TxtTotalTiposResiduo" DockPanel.Dock="Top" Text="Total: 0" FontSize="12" Foreground="Gray" Margin="0,2,0,10"/>
+                    <DataGrid x:Name="GridTiposResiduo"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              RowHeight="26" FontSize="11" BorderThickness="0"
+                              Background="Transparent" CanUserAddRows="False"
+                              AlternatingRowBackground="#F8F0F8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding NomeTipo}" Width="*"/>
+                            <DataGridTextColumn Header="Descrição" Binding="{Binding Descricao}" Width="150"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- COMPARTIMENTOS -->
+            <Border Grid.Column="1" Margin="8,0,0,0" Background="#F8F9FA" CornerRadius="8" BorderBrush="#DEE2E6" BorderThickness="1">
+                <DockPanel Margin="14">
+                    <TextBlock DockPanel.Dock="Top" Text="📦 COMPARTIMENTOS" FontWeight="Bold" FontSize="16" Foreground="#B8860B"/>
+                    <TextBlock x:Name="TxtTotalCompartimentos" DockPanel.Dock="Top" Text="Total: 0" FontSize="12" Foreground="Gray" Margin="0,2,0,10"/>
+                    <DataGrid x:Name="GridCompartimentos"
+                              AutoGenerateColumns="False" IsReadOnly="True"
+                              HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                              RowHeight="26" FontSize="11" BorderThickness="0"
+                              Background="Transparent" CanUserAddRows="False"
+                              AlternatingRowBackground="#F8F4F0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="35"/>
+                            <DataGridTextColumn Header="Nome" Binding="{Binding Nome}" Width="*"/>
+                            <DataGridTextColumn Header="Capacidade (L)" Binding="{Binding Capacidade}" Width="80"/>
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
@@ -91,12 +143,14 @@
         </Grid>
 
         <!-- Rodapé -->
-        <Border Grid.Row="2" Background="#e9ecef">
+        <Border Grid.Row="3" Background="#E9ECEF" Padding="15">
             <Grid>
-                <Button x:Name="BtnVoltar" Content="Voltar" HorizontalAlignment="Left" Width="75" Height="24" Margin="15,0,0,0" Click="BtnVoltar_Click"/>
+                <Button x:Name="BtnVoltar" Content="← Voltar" HorizontalAlignment="Left" Width="80" Height="24" 
+                        Background="#6C757D" Foreground="White" FontWeight="Bold" Click="BtnVoltar_Click"/>
                 <TextBlock Text="Mini TCC - João Paulo, Enzo Basso, Crystian Leonardo, Bruno Yugue"
-                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray"/>
-                <Button x:Name="BtnAtualizar" Content="Atualizar" HorizontalAlignment="Right" Width="75" Height="24" Margin="0,0,15,0" Click="BtnAtualizar_Click"/>
+                           HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" FontSize="11"/>
+                <Button x:Name="BtnAtualizar" Content="🔄 Atualizar" HorizontalAlignment="Right" Width="80" Height="24" 
+                        Background="#007BFF" Foreground="White" FontWeight="Bold" Click="BtnAtualizar_Click"/>
             </Grid>
         </Border>
     </Grid>
