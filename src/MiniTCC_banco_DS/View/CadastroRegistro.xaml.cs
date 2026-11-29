@@ -30,11 +30,25 @@ namespace MiniTCC_banco_DS.View
                 return;
             }
 
+            int idResiduoFK = 0;
+            if (Repositorio.Residuos.Count > 0)
+            {
+                idResiduoFK = Repositorio.Residuos[Repositorio.Residuos.Count - 1].Id;
+            }
+
+            int idLixeiraFK = 0;
+            if (Repositorio.Lixeiras.Count > 0)
+            {
+                idLixeiraFK = Repositorio.Lixeiras[Repositorio.Lixeiras.Count - 1].Id;
+            }
+
             var registro = new Registro
             {
                 Id = id,
                 DataHora = DateTime.Now,
                 Resultado = TxtResultado.Text.Trim(),
+                IdResiduoFK = idResiduoFK,
+                IdLixeiraFK = idLixeiraFK
             };
 
             Repositorio.SalvarRegistro(registro);

@@ -1,5 +1,4 @@
-﻿using Lixo.DAO;
-using MiniTCC_banco_DS.DAO;
+﻿using MiniTCC_banco_DS.DAO;
 using MiniTCC_banco_DS.Models;
 using System.Collections.ObjectModel;
 using System.Linq;

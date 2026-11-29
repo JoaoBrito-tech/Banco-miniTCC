@@ -11,6 +11,7 @@ namespace MiniTCC_banco_DS.Models
         public int Id { get; set; }
         public DateTime DataHora { get; set; } = DateTime.Now;
         public string Resultado { get; set; }
-
+        public int IdResiduoFK { get; set; }
+        public int IdLixeiraFK { get; set; }
     }
 }

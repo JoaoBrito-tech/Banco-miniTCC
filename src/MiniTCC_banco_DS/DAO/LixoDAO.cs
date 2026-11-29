@@ -14,11 +14,12 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "INSERT INTO residuo (nome, tipo, data_hora, confianca_identificacao) " +
-                             "VALUES (@Nome, @Tipo, @DataHora, @ConfiancaIdentificacao)";
+                string sql = "INSERT INTO residuo (id_residuo, nome, tipo, data_hora, confianca_identificacao) " +
+                             "VALUES (@Id, @Nome, @Tipo, @DataHora, @ConfiancaIdentificacao)";
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Id", r.Id);
                     cmd.Parameters.AddWithValue("@Nome", r.Nome ?? "");
                     cmd.Parameters.AddWithValue("@Tipo", r.Tipo ?? "");
                     cmd.Parameters.AddWithValue("@DataHora", r.DataHora);
@@ -104,11 +105,12 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "INSERT INTO lixeira (nome, localizacao, status_) " +
-                             "VALUES (@Nome, @Localizacao, @Status)";
+                string sql = "INSERT INTO lixeira (id_lixeira, nome, localizacao, status_) " +
+                             "VALUES (@Id, @Nome, @Localizacao, @Status)";
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Id", l.Id);
                     cmd.Parameters.AddWithValue("@Nome", l.Nome ?? "");
                     cmd.Parameters.AddWithValue("@Localizacao", l.Localizacao ?? "");
                     cmd.Parameters.AddWithValue("@Status", l.Status ?? "");
@@ -190,11 +192,12 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "INSERT INTO tipo_residuo (nome_tipo, descricao) " +
-                             "VALUES (@NomeTipo, @Descricao)";
+                string sql = "INSERT INTO tipo_residuo (id_tipo, nome_tipo, descricao) " +
+                             "VALUES (@Id, @NomeTipo, @Descricao)";
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Id", tr.Id);
                     cmd.Parameters.AddWithValue("@NomeTipo", tr.NomeTipo ?? "");
                     cmd.Parameters.AddWithValue("@Descricao", tr.Descricao ?? "");
                     cmd.ExecuteNonQuery();
@@ -273,11 +276,12 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "INSERT INTO compartimento (nome, capacidade) " +
-                             "VALUES (@Nome, @Capacidade)";
+                string sql = "INSERT INTO compartimento (id_compartimento, nome, capacidade) " +
+                             "VALUES (@Id, @Nome, @Capacidade)";
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Id", c.Id);
                     cmd.Parameters.AddWithValue("@Nome", c.Nome ?? "");
                     cmd.Parameters.AddWithValue("@Capacidade", c.Capacidade);
                     cmd.ExecuteNonQuery();
@@ -356,11 +360,12 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "INSERT INTO registro (data_hora, resultado, id_residuo_FK, id_lixeira_FK) " +
-                             "VALUES (@DataHora, @Resultado, @IdResiduoFK, @IdLixeiraFK)";
+                string sql = "INSERT INTO registro (id_registro, data_hora, resultado, id_residuo_FK, id_lixeira_FK) " +
+                             "VALUES (@Id, @DataHora, @Resultado, @IdResiduoFK, @IdLixeiraFK)";
 
                 using (var cmd = new MySqlCommand(sql, conn))
                 {
+                    cmd.Parameters.AddWithValue("@Id", reg.Id);
                     cmd.Parameters.AddWithValue("@DataHora", reg.DataHora);
                     cmd.Parameters.AddWithValue("@Resultado", reg.Resultado ?? "");
                     cmd.Parameters.AddWithValue("@IdResiduoFK", reg.IdResiduoFK);
