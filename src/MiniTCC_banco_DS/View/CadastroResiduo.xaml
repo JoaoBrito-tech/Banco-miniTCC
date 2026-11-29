@@ -5,63 +5,62 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MiniTCC_banco_DS.View"
         mc:Ignorable="d"
-        Title="CadastroResiduo" Height="450" Width="800">
-    <Grid RenderTransformOrigin="0.5,0.5">
+        Title="CadastroResiduo" Height="450" Width="800" MinHeight="400" MinWidth="560">
+    <Grid>
         <Grid.RowDefinitions>
-            <RowDefinition Height="131*"/>
-            <RowDefinition Height="86*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <Grid.RenderTransform>
-            <TransformGroup>
-                <ScaleTransform/>
-                <SkewTransform/>
-                <RotateTransform Angle="-0.043"/>
-                <TranslateTransform/>
-            </TransformGroup>
-        </Grid.RenderTransform>
 
-        <!-- Titulo Principal e Fundo-->
-        <TextBlock HorizontalAlignment="Left" Margin="27,34,0,0" VerticalAlignment="Top" Text="RESIDUOS" RenderTransformOrigin="0.424,1.503" Opacity="0.67" FontSize="50" FontWeight="Bold" Foreground="black"/>
-        <TextBlock Margin="29,27,0,0" VerticalAlignment="Top" Text="CADASTRO" RenderTransformOrigin="0.424,1.503" Opacity="0.67" HorizontalAlignment="Left" FontSize="20" FontWeight="Bold" Foreground="black"/>
-        <TextBlock Margin="240,26,0,0" VerticalAlignment="Top" Text="DE" RenderTransformOrigin="0.424,1.503" Opacity="0.67" HorizontalAlignment="Left" FontSize="20" FontWeight="Bold" Foreground="black"/>
-        <Label Content="♻️" Height="auto" VerticalAlignment="Top" HorizontalAlignment="Center" Width="auto" FontSize="350" FontFamily="Segoe UI Variable Text Semibold" Opacity="0.030" Margin="0,-37,0,0" Grid.RowSpan="2" />
+        <TextBlock Grid.Row="0" Text="CADASTRO DE RESÍDUOS" Margin="24,18,24,12"
+                   FontSize="28" FontWeight="Bold" Foreground="#212529" TextWrapping="Wrap"/>
 
-        <!-- Botão Voltar -->
-        <Button x:Name="BtnVoltar" Content="Voltar" HorizontalAlignment="Left" Height="24" Margin="40,77,0,0" Grid.Row="1" VerticalAlignment="Top" Width="75" Click="BtnVoltar_Click_1"/>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Grid Margin="24,8,24,16">
+                <Label Content="♻️" HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontSize="160" FontFamily="Segoe UI Variable Text Semibold" Opacity="0.03"
+                       IsHitTestVisible="False"/>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" MinWidth="190"/>
+                        <ColumnDefinition Width="*" MinWidth="180"/>
+                    </Grid.ColumnDefinitions>
 
+                    <Label Grid.Row="0" Grid.Column="0" Content="ID RESÍDUO:" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                    <TextBox x:Name="TxtId" Grid.Row="0" Grid.Column="1" Margin="0,0,0,10" Padding="4" BorderBrush="Black"/>
+                    <Label Grid.Row="1" Grid.Column="0" Content="NOME:" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                    <TextBox x:Name="TxtNome" Grid.Row="1" Grid.Column="1" Margin="0,0,0,10" Padding="4" BorderBrush="Black"/>
+                    <Label Grid.Row="2" Grid.Column="0" Content="CÓDIGO DE IDENTIFICAÇÃO:" VerticalAlignment="Center" Margin="0,0,12,10"/>
+                    <TextBox x:Name="TxtConf" Grid.Row="2" Grid.Column="1" Margin="0,0,0,10" Padding="4" BorderBrush="Black"/>
+                    <Label Grid.Row="3" Grid.Column="0" Content="TIPO:" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <ComboBox x:Name="CmbTipo" Grid.Row="3" Grid.Column="1">
+                        <ComboBoxItem x:Name="Papel" Content="Papel"/>
+                        <ComboBoxItem x:Name="Plastico" Content="Plastico"/>
+                        <ComboBoxItem x:Name="Metal" Content="Metal"/>
+                        <ComboBoxItem x:Name="Organico" Content="Organico"/>
+                        <ComboBoxItem x:Name="Vidro" Content="Vidro"/>
+                    </ComboBox>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
 
-        <!-- Inserção de Dados -->
-        <Label Content="ID RESÍDUO:" HorizontalAlignment="Left" Margin="307,112,0,0" VerticalAlignment="Top" Width="110"/>
-        <Label Content="NOME:" HorizontalAlignment="Left" Margin="307,160,0,0" VerticalAlignment="Top" Width="110"/>
-        <Label Content="TIPO:" HorizontalAlignment="Left" Margin="302,259,0,0" VerticalAlignment="Top" Width="110" Grid.RowSpan="2"/>
-        <Label Content="CÒDIGO DE IDENTIFICAÇÃO:" HorizontalAlignment="Left" Margin="302,211,0,0" VerticalAlignment="Top" Width="193"/>
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
+            <Button x:Name="BtnVoltar" Content="Voltar" Width="85" Height="30" Margin="5" Click="BtnVoltar_Click_1"/>
+            <Button x:Name="BtnApagar" Content="Apagar" Width="85" Height="30" Margin="5" Click="BtnApagar_Click"/>
+            <Button x:Name="BtnEnviar" Content="Enviar" Width="85" Height="30" Margin="5" Click="BtnEnviar_Click"/>
+        </StackPanel>
 
-        <TextBox x:Name="TxtNome" HorizontalAlignment="Left" Margin="312,194,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="202" BorderBrush="Black"/>
-        <TextBox x:Name="TxtId" HorizontalAlignment="Left" Margin="314,143,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="200" BorderBrush="Black"/>
-        <TextBox x:Name="TxtConf" HorizontalAlignment="Left" Margin="307,242,0,0" TextWrapping="Wrap" Text="" VerticalAlignment="Top" Width="207" BorderBrush="Black"/>
-
-        <!-- Envio/Exclusão de Dados-->
-        <Button x:Name="BtnEnviar" Content="Enviar" HorizontalAlignment="Left" Height="24" Margin="429,79,0,0" Grid.Row="1" VerticalAlignment="Top" Width="75" Click="BtnEnviar_Click"/>
-        <Button x:Name="BtnApagar" Content="Apagar" HorizontalAlignment="Left" Height="24" Margin="304,79,0,0" Grid.Row="1" VerticalAlignment="Top" Width="75" Click="BtnApagar_Click"/>
-
-        <!-- Rodapé -->
-        <Border Background="#e9ecef" Margin="1,131,-1,1" Grid.Row="1">
-
+        <Border Grid.Row="3" Background="#e9ecef" Padding="8">
             <TextBlock Text="Mini TCC - João Paulo, Enzo Basso, Crystian Leonardo, Bruno Yugue"
-                HorizontalAlignment="Center"
-                VerticalAlignment="Center"
-                Foreground="Gray"/>
-
+                       HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="Gray" TextWrapping="Wrap"/>
         </Border>
-        <ComboBox x:Name="CmbTipo" HorizontalAlignment="Left" Margin="310,29,0,0" Grid.Row="1" VerticalAlignment="Top" Width="204">
-            <ComboBoxItem x:Name="Papel" Content="Papel"/>
-            <ComboBoxItem x:Name="Plastico" Content="Plastico"/>
-            <ComboBoxItem x:Name="Metal" Content="Metal"/>
-            <ComboBoxItem x:Name="Organico" Content="Organico"/>
-            <ComboBoxItem x:Name="Vidro" Content="Vidro"/>
-        </ComboBox>
-       
-
-
     </Grid>
 </Window>
