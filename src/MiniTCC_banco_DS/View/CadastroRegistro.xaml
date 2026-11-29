@@ -18,11 +18,11 @@
                    FontSize="28" FontWeight="Bold" Foreground="#212529" TextWrapping="Wrap"/>
 
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <Grid Margin="24,8,24,16">
+            <Grid Margin="24,8,24,16" MaxWidth="560" HorizontalAlignment="Center">
                 <Label Content="♻️" HorizontalAlignment="Center" VerticalAlignment="Center"
                        FontSize="160" FontFamily="Segoe UI Variable Text Semibold" Opacity="0.03"
                        IsHitTestVisible="False"/>
-                <Grid>
+                <Grid VerticalAlignment="Center">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -30,7 +30,7 @@
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto" MinWidth="190"/>
-                        <ColumnDefinition Width="*" MinWidth="180"/>
+                        <ColumnDefinition Width="*" MinWidth="180" MaxWidth="320"/>
                     </Grid.ColumnDefinitions>
 
                     <Label Grid.Row="0" Grid.Column="0" Content="ID REGISTRO:" VerticalAlignment="Center" Margin="0,0,12,10"/>
@@ -43,11 +43,18 @@
             </Grid>
         </ScrollViewer>
 
-        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="8">
-            <Button x:Name="BtnVoltar" Content="Voltar" Width="85" Height="30" Margin="5" Click="BtnVoltar_Click"/>
-            <Button x:Name="BtnApagar" Content="Apagar" Width="85" Height="30" Margin="5" Click="BtnApagar_Click"/>
-            <Button x:Name="BtnEnviar" Content="Enviar" Width="85" Height="30" Margin="5" Click="BtnEnviar_Click"/>
-        </StackPanel>
+        <Grid Grid.Row="2" Margin="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="BtnVoltar" Grid.Column="0" Content="Voltar" Width="85" Height="30" Margin="5" HorizontalAlignment="Left" Click="BtnVoltar_Click"/>
+            <StackPanel Grid.Column="1" Orientation="Horizontal">
+                <Button x:Name="BtnApagar" Content="Apagar" Width="85" Height="30" Margin="5" Click="BtnApagar_Click"/>
+                <Button x:Name="BtnEnviar" Content="Enviar" Width="85" Height="30" Margin="5" Click="BtnEnviar_Click"/>
+            </StackPanel>
+        </Grid>
 
         <Border Grid.Row="3" Background="#e9ecef" Padding="8">
             <TextBlock Text="Mini TCC - João Paulo, Enzo Basso, Crystian Leonardo, Bruno Yugue"

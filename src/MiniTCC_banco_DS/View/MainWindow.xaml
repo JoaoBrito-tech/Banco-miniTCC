@@ -50,9 +50,9 @@
                    IsHitTestVisible="False"/>
             <StackPanel HorizontalAlignment="Center">
                 <TextBlock Text="ECOSORT" HorizontalAlignment="Center" TextAlignment="Center"
-                           FontSize="58" FontFamily="Century Gothic" Foreground="Black"/>
+                           FontSize="80" FontFamily="Century Gothic" Foreground="Black"/>
                 <TextBlock Text="LIXEIRA INTELIGENTE" HorizontalAlignment="Center" TextAlignment="Center"
-                           FontSize="20" FontWeight="Bold" Foreground="Black" Opacity="0.67"
+                           FontSize="25" FontWeight="Bold" Foreground="Black" Opacity="0.67"
                            TextWrapping="Wrap"/>
             </StackPanel>
         </Grid>
