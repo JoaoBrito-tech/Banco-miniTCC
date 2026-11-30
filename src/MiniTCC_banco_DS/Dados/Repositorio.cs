@@ -42,9 +42,15 @@ namespace MiniTCC_banco_DS.Dados
         {
             var existente = Lixeiras.FirstOrDefault(l => l.Id == id);
             if (existente == null) return false;
-            Lixeiras.Remove(existente);
-            // Remover do banco
+
+            // Delete dependent records and the lixeira in one database transaction.
             new LixeiraDAO().Excluir(id);
+
+            foreach (var registro in Registros.Where(r => r.IdLixeiraFK == id).ToList())
+            {
+                Registros.Remove(registro);
+            }
+            Lixeiras.Remove(existente);
             return true;
         }
 

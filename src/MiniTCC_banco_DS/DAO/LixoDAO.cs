@@ -173,12 +173,21 @@ namespace MiniTCC_banco_DS.DAO
             using (var conn = Conexao.DAO.Conexao.ObterConexao())
             {
                 conn.Open();
-                string sql = "DELETE FROM lixeira WHERE id_lixeira = @Id";
-
-                using (var cmd = new MySqlCommand(sql, conn))
+                using (var transaction = conn.BeginTransaction())
                 {
-                    cmd.Parameters.AddWithValue("@Id", id);
-                    cmd.ExecuteNonQuery();
+                    using (var cmd = new MySqlCommand("DELETE FROM registro WHERE id_lixeira_FK = @Id", conn, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", id);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    using (var cmd = new MySqlCommand("DELETE FROM lixeira WHERE id_lixeira = @Id", conn, transaction))
+                    {
+                        cmd.Parameters.AddWithValue("@Id", id);
+                        cmd.ExecuteNonQuery();
+                    }
+
+                    transaction.Commit();
                 }
             }
         }

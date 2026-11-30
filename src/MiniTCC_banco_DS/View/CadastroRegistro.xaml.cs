@@ -30,6 +30,23 @@ namespace MiniTCC_banco_DS.View
                 return;
             }
 
+            if (Repositorio.Lixeiras.Count == 0 || Repositorio.Residuos.Count == 0)
+            {
+                string mensagemErro = string.Empty;
+                if (Repositorio.Lixeiras.Count == 0)
+                    mensagemErro += "Nenhuma lixeira encontrada";
+
+                if (Repositorio.Residuos.Count == 0)
+                {
+                    if (mensagemErro.Length > 0)
+                        mensagemErro += Environment.NewLine;
+                    mensagemErro += "Nenhum residuo encontrado";
+                }
+
+                MessageBox.Show(mensagemErro, "Cadastro indisponível", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             int idResiduoFK = 0;
             if (Repositorio.Residuos.Count > 0)
             {
